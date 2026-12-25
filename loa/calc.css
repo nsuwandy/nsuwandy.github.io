@@ -88,3 +88,22 @@ select:focus-visible, input:focus-visible, a:focus-visible {
   .nodes, .taps { grid-column: 1 / -1; }
   .taps button { flex: 1; }
 }
+
+/* Pages with tables and number fields */
+.calc.wide main { width: min(100%, 64rem); }
+.hint { margin: 0 0 0.75rem; color: var(--muted); }
+.calc main .hint { font-size: 0.9375rem; color: var(--muted); }
+.calc main .sources { margin-top: 2rem; }
+input[type="number"] {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid #56617a;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--text);
+  font: inherit;
+}
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.625rem 1rem 0.625rem 0; border-bottom: 1px solid #2b374b; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-size: 0.875rem; font-weight: 400; }

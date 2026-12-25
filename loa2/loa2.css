@@ -1,0 +1,12 @@
+.calc h2 { margin: 0 0 0.75rem; font-size: 1.5rem; color: var(--gold-light); }
+.calc .jump { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 0; }
+.jump a { padding: 0.6rem 0; }
+main > section { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #2b374b; }
+.checks, .fields { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 1rem; }
+.checks label { min-height: 2.75rem; }
+.fields .check { flex-basis: auto; }
+.fields input[type="number"] { width: 7rem; }
+fieldset { margin-top: 1rem; }
+#inf-lines { flex-basis: 100%; }
+#inf-lines > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; min-height: 2.75rem; }
+.calc main .advice { min-height: 1.5em; margin: 1rem 0 0; font-size: 1.125rem; color: var(--gold-light); white-space: pre-line; }

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0e15">
+<title>Honing calculator – loa</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../calc.css">
+<link rel="stylesheet" href="honing.css">
+<script src="honing.js" type="module"></script>
+</head>
+<body class="calc wide">
+<nav><a href="../">Back to loa</a></nav>
+<main>
+  <h1>Honing calculator</h1>
+
+  <div class="actions load">
+    <button id="load" type="button">Load my gear</button>
+    <label id="character-field" hidden>Character <select id="character"></select></label>
+  </div>
+  <p id="status" role="status"></p>
+
+  <fieldset>
+    <legend>Gear</legend>
+    <p class="hint">Set each piece's current level, then tick the level you want to reach.</p>
+  </fieldset>
+  <div id="gear"></div>
+
+  <dl class="odds">
+    <div><dt>Average cost</dt><dd id="total"></dd></div>
+    <div><dt>Saved by using support</dt><dd id="saved"></dd></div>
+    <div><dt>Unluckiest possible cost</dt><dd id="worst"></dd></div>
+  </dl>
+
+  <h2>How to hone</h2>
+  <div class="scroll"><table id="plan">
+    <thead><tr><th>Upgrade</th><th>Average gold</th><th>Average taps</th><th>Cheapest way</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+
+  <h2>Average materials</h2>
+  <div class="scroll"><table id="materials">
+    <thead><tr><th>Material</th><th>Amount</th><th>Gold</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+
+  <h2>Market prices</h2>
+  <p class="hint" id="price-note"></p>
+  <div id="prices"></div>
+  <div class="actions"><button id="reset-prices" type="button">Reset prices</button></div>
+
+  <p class="hint sources">
+    Costs and book bonuses: <a href="https://lostark.fandom.com/wiki/Honing">Lost Ark Wiki</a>
+    (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>).
+    Starting prices: <a href="https://loa-buddy.pages.dev/">LOA Buddy</a>.
+    Silver, Limit Break materials, stronghold discounts and advanced honing are not included.
+  </p>
+</main>
+<noscript>This calculator needs JavaScript.</noscript>
+</body>
+</html>

@@ -1,3 +1,5 @@
+import { BIBLE, callApi, clearToken, readToken, saveToken } from './token.js';
+
 // "Login with lostark.bible": OAuth 2.0 authorization code flow with PKCE.
 // Docs: https://lostark.bible/help/oauth-api
 //
@@ -6,9 +8,8 @@
 const PRODUCTION_CLIENT_ID = '';
 const DEVELOPMENT_CLIENT_ID = '';
 
-const BIBLE = 'https://lostark.bible';
-const SCOPE = 'identify';
-const TOKEN_KEY = 'loa.token';
+// Rosters and loadouts let the honing calculator load a character's gear.
+const SCOPE = 'identify rosters loadouts';
 const PENDING_KEY = 'loa.pendingLogin';
 
 const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
@@ -27,15 +28,6 @@ const randomString = () => base64url(crypto.getRandomValues(new Uint8Array(32)))
 
 function postForm(path, fields) {
   return fetch(BIBLE + path, { method: 'POST', body: new URLSearchParams(fields) });
-}
-
-function readToken() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(TOKEN_KEY));
-    if (saved?.expiresAt > Date.now()) return saved.token;
-  } catch {}
-  localStorage.removeItem(TOKEN_KEY);
-  return null;
 }
 
 async function startLogin() {
@@ -84,17 +76,14 @@ async function finishLogin() {
   });
   if (!response.ok) throw new Error(`Token request failed: ${response.status}`);
   const { access_token: token, expires_in: seconds } = await response.json();
-  localStorage.setItem(TOKEN_KEY, JSON.stringify({ token, expiresAt: Date.now() + seconds * 1000 }));
+  saveToken(token, seconds);
 }
 
 async function showUser() {
-  const token = readToken();
-  if (!token) return;
-  const response = await fetch(`${BIBLE}/api/oauth/user`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  if (!readToken()) return;
+  const response = await callApi('user');
   if (response.status === 401) {
-    localStorage.removeItem(TOKEN_KEY);
+    clearToken();
     statusLine.textContent = 'Your login expired. Please log in again.';
     return;
   }
@@ -108,7 +97,7 @@ async function showUser() {
 
 function logOut() {
   const token = readToken();
-  localStorage.removeItem(TOKEN_KEY);
+  clearToken();
   userLabel.hidden = logoutButton.hidden = true;
   loginButton.hidden = false;
   if (token) postForm('/oauth/revoke', { token, client_id: clientId }).catch(console.error);
