@@ -3,43 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e15">
 <title>loa</title>
-<style>
-  :root { color-scheme: light dark; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    min-height: 100svh;
-    display: grid;
-    place-items: center;
-    font-family: system-ui, sans-serif;
-  }
-  header { position: fixed; top: 1rem; right: 1rem; text-align: right; }
-  button {
-    font: inherit;
-    padding: 0.6rem 1rem;
-    border: 1px solid currentColor;
-    border-radius: 0.5rem;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-  }
-  button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
-  #login-status { margin: 0.5rem 0 0; font-size: 0.875rem; }
-  h1 { margin: 0; font-size: 2rem; font-weight: 500; }
-</style>
+<link rel="stylesheet" href="style.css">
+<script src="auth.js" type="module"></script>
 </head>
 <body>
 <header>
-  <button id="login" type="button">Log in with lostark.bible</button>
-  <p id="login-status" role="status"></p>
+  <div class="account">
+    <span id="user" hidden></span>
+    <button id="login" type="button">Log in with lostark.bible</button>
+    <button id="logout" type="button" hidden>Log out</button>
+  </div>
+  <p id="status" role="status"></p>
 </header>
-<h1>loa</h1>
-<script>
-  // TODO: start the lostark.bible OAuth flow once this site has a client ID.
-  document.getElementById('login').addEventListener('click', () => {
-    document.getElementById('login-status').textContent = "Login isn't set up yet.";
-  });
-</script>
+<main>
+  <h1>loa</h1>
+  <div class="rule" aria-hidden="true"></div>
+  <p>Lost Ark</p>
+</main>
 </body>
 </html>
