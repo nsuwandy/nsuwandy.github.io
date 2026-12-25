@@ -84,6 +84,7 @@ select:focus-visible, input:focus-visible, a:focus-visible {
 .calc button:disabled { opacity: 0.4; }
 
 @media (max-width: 36rem) {
+  .line { column-gap: 0.5rem; }
   .nodes, .taps { grid-column: 1 / -1; }
   .taps button { flex: 1; }
 }
