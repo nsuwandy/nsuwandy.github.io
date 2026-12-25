@@ -1,40 +1,3 @@
-@font-face {
-  font-family: Cinzel;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/cinzel-400.woff2) format("woff2");
-}
-@font-face {
-  font-family: Cinzel;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/cinzel-600.woff2) format("woff2");
-}
-
-:root {
-  color-scheme: dark;
-  --ink: #0a0e15;
-  --navy: #18263a;
-  --gold: #c8a45d;
-  --gold-light: #f0dfb4;
-  --text: #e6dfd0;
-  --muted: #a3a9b3;
-}
-
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  background: radial-gradient(ellipse 90% 70% at 50% 48%, var(--navy), var(--ink) 75%) var(--ink);
-  color: var(--text);
-  font-family: system-ui, sans-serif;
-}
-
 header {
   padding: 1.25rem;
   text-align: right;
@@ -77,51 +40,9 @@ button:disabled { opacity: 0.6; cursor: default; }
 #logout { background: transparent; color: var(--gold-light); }
 #logout:hover { background: rgb(200 164 93 / 0.15); }
 
-main {
-  flex: 1;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  padding: 1rem 1.25rem 8rem;
-  text-align: center;
-}
-h1 {
-  margin: 0;
-  /* Trailing letter-spacing would push the word off center. */
-  letter-spacing: 0.12em;
-  margin-right: -0.12em;
-  font: 600 clamp(4.5rem, 18vw, 9rem) / 1 Cinzel, Georgia, serif;
-  text-transform: uppercase;
-  color: var(--gold);
-  background: linear-gradient(var(--gold-light) 20%, var(--gold) 60%, #8a6a35);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.rule {
-  width: min(22rem, 75vw);
-  height: 9px;
-  margin: 1.5rem 0;
-  background:
-    linear-gradient(90deg, transparent, var(--gold) 45%, transparent 45% 55%, var(--gold) 55%, transparent) center / 100% 1px no-repeat;
-  position: relative;
-}
-.rule::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 9px;
-  margin: auto;
-  background: var(--gold-light);
-  transform: rotate(45deg);
-}
-main p {
-  margin: 0;
-  font: 400 1.25rem Cinzel, Georgia, serif;
-  color: var(--text);
-}
-
 a { color: var(--gold-light); text-underline-offset: 0.25em; }
 a:hover { color: var(--gold); }
 .tools { margin-top: 2.5rem; font-size: 1.125rem; }
 .tools a { display: inline-block; padding: 0.6rem; }
+
+h1 { font-size: clamp(4.5rem, 18vw, 9rem); }
