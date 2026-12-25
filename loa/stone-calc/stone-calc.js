@@ -1,4 +1,4 @@
-import { solve, nextChance, NODES, CHANCES, START } from './solver.js';
+import { solve, isBetter, nextChance, NODES, CHANCES, START } from './solver.js';
 
 const NAMES = ['Engraving 1', 'Engraving 2', 'Malice'];
 const $ = (id) => document.getElementById(id);
@@ -47,25 +47,29 @@ function render() {
   const chance = taps.reduce((c, t) => nextChance(c, t.success), START);
   const odds = options(lines, chance);
   const finished = odds.every((o) => o === null);
-  const total = Math.max(...odds.map((o) => o ?? 0));
-  const isBest = odds.map((o) => o !== null && total > 0 && total - o < 1e-12);
+  const total = Math.max(...odds.map((o) => o?.chance ?? 0));
+  const isBest = odds.map((o) => o && !odds.some((other) =>
+    other && isBetter(other.chance, other.short, o.chance, o.short)));
+  const lost = !finished && total === 0;
 
   const [a, b, m] = lines.map((l) => l.hits);
   $('next').textContent = finished ? '–' : percent(CHANCES[chance]);
   $('total').textContent = finished ? '–' : percent(total);
   if (finished) {
     $('advice').textContent = `Finished: ${a}/${b} with ${m} malice.`;
-  } else if (total === 0) {
-    $('advice').textContent = 'This goal is out of reach. Lower it or start a new stone.';
   } else {
-    $('advice').textContent = `Tap ${NAMES.filter((_, i) => isBest[i]).join(' or ')}.`;
+    const best = NAMES.filter((_, i) => isBest[i]).join(' or ');
+    $('advice').textContent = lost
+      ? `Goal out of reach. To get closest, tap ${best}.` : `Tap ${best}.`;
   }
 
   rows.forEach((row, line) => {
-    row.classList.toggle('best', isBest[line]);
+    row.classList.toggle('best', Boolean(isBest[line]));
     row.querySelector('.count').textContent = lines[line].hits;
     row.querySelector('.odd').textContent =
-      odds[line] === null ? 'Full' : `${percent(odds[line])} to reach goal`;
+      !odds[line] ? 'Full'
+        : lost ? `${odds[line].short.toFixed(2)} nodes short on average`
+          : `${percent(odds[line].chance)} to reach goal`;
     row.querySelectorAll('i').forEach((node, n) => {
       const result = results[line][n];
       node.className = result === undefined ? '' : result ? 'hit' : 'miss';
