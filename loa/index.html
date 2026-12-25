@@ -14,10 +14,32 @@
     place-items: center;
     font-family: system-ui, sans-serif;
   }
+  header { position: fixed; top: 1rem; right: 1rem; text-align: right; }
+  button {
+    font: inherit;
+    padding: 0.6rem 1rem;
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  #login-status { margin: 0.5rem 0 0; font-size: 0.875rem; }
   h1 { margin: 0; font-size: 2rem; font-weight: 500; }
 </style>
 </head>
 <body>
+<header>
+  <button id="login" type="button">Log in with lostark.bible</button>
+  <p id="login-status" role="status"></p>
+</header>
 <h1>loa</h1>
+<script>
+  // TODO: start the lostark.bible OAuth flow once this site has a client ID.
+  document.getElementById('login').addEventListener('click', () => {
+    document.getElementById('login-status').textContent = "Login isn't set up yet.";
+  });
+</script>
 </body>
 </html>
