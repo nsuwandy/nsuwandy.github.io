@@ -25,14 +25,14 @@ async function read(path) {
   return response.json();
 }
 
-// Returns [{ name, region }]
+// Returns [{ name, region, class }]
 export async function listCharacters() {
   const found = new Map();
   const visit = (value, region) => {
     if (!value || typeof value !== 'object') return;
     const here = typeof value.region === 'string' ? value.region : region;
     if (typeof value.name === 'string' && /^(NA|CE)$/i.test(here ?? '') && 'class' in value) {
-      found.set(`${here}/${value.name}`, { name: value.name, region: here });
+      found.set(`${here}/${value.name}`, { name: value.name, region: here, class: value.class });
     }
     Object.values(value).forEach((child) => visit(child, here));
   };

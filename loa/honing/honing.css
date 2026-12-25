@@ -1,4 +1,5 @@
 .load { display: flex; gap: 0.5rem; }
+.icon.serca { border-color: #2f6fd6; box-shadow: inset 0 0 6px #2f6fd680; }
 .load select { width: 12rem; }
 .piece {
   display: grid;
@@ -62,7 +63,8 @@
   .levels { grid-template-columns: repeat(9, 1fr); }
   .levels span { height: 2.25rem; }
   #prices { grid-template-columns: minmax(0, 1fr); }
-  .load { flex-wrap: wrap; }
+  .load { flex-wrap: wrap; width: 100%; }
+  .load > * { flex: 1 1 8rem; min-width: 0; }
   #plan thead { display: none; }
   #plan tr { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; padding: 0.875rem 0; border-top: 1px solid var(--line); }
   #plan td { padding: 0; border: 0; }

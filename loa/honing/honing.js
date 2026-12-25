@@ -2,6 +2,7 @@ import { GEAR, BOOKS } from './data.js';
 import { PRICES, PRICE_DATE } from './prices.js';
 import { solveLevel, planRuns } from './solver.js';
 import { listCharacters, readGear } from './character.js';
+import { CLASSES, findClass } from './classes.js';
 import { readToken } from '../token.js';
 
 const $ = (id) => document.getElementById(id);
@@ -14,10 +15,11 @@ const number = (n, digits = 0) => n.toLocaleString('en-US', { maximumFractionDig
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(SAVE_KEY)) ?? {}; } catch {}
 const gear = PIECES.map((_, i) => ({ tier: 'serca', level: 11, target: 11, ...saved.gear?.[i] }));
+let className = saved.className ?? 'striker';
 let prices = { ...saved.prices };
 const priceOf = (key) => prices[key] ?? PRICES[key][2];
 const unitPrice = (key) => priceOf(key) / PRICES[key][1];
-const save = () => localStorage.setItem(SAVE_KEY, JSON.stringify({ gear, prices }));
+const save = () => localStorage.setItem(SAVE_KEY, JSON.stringify({ gear, className, prices }));
 
 // --- Cost of one level ---
 let cache = new Map();
@@ -79,13 +81,21 @@ function describe(plan, kind) {
 }
 
 // --- Gear rows ---
-const icon = (name, size = '') => {
+const icon = (name, look = '') => {
   const image = new Image(64, 64);
   image.src = `../icons/${name}.png`;
   image.alt = '';
-  image.className = `icon ${size}`;
+  image.className = `icon ${look}`;
   return image;
 };
+// Aegir and Serca gear share their pictures. Serca's have a blue frame.
+function gearIcon(i, size = '') {
+  const look = `${size} ${gear[i].tier}`;
+  if (className) return icon(`gear/${className}/${PIECES[i].toLowerCase()}`, look);
+  const blank = document.createElement('span');
+  blank.className = `icon ${look}`;
+  return blank;
+}
 const rows = gear.map((piece, i) => {
   const row = document.createElement('section');
   row.className = 'piece';
@@ -95,7 +105,7 @@ const rows = gear.map((piece, i) => {
     <select class="level" aria-label="${PIECES[i]} current level"></select>
     <p class="goal"></p>
     <div class="levels" role="group" aria-label="${PIECES[i]} target level"></div>`;
-  row.prepend(icon(PIECES[i].toLowerCase()));
+  row.prepend(gearIcon(i));
   const tier = row.querySelector('.tier');
   const level = row.querySelector('.level');
   Object.entries(TIERS).forEach(([value, name]) => tier.add(new Option(name, value)));
@@ -120,7 +130,7 @@ const rows = gear.map((piece, i) => {
   return row;
 });
 
-// Adds a table row. A cell is text, or [icon, name, small text].
+// Adds a table row. A cell is text, or [picture, name, small text].
 function addRow(table, values, numbersFrom) {
   const row = table.insertRow();
   values.forEach((value, i) => {
@@ -138,19 +148,21 @@ function addRow(table, values, numbersFrom) {
       small.textContent = detail;
       text.append(small);
     }
-    box.append(icon(image, 'small'), text);
+    box.append(image, text);
     cell.append(box);
   });
 }
 
 function update() {
   save();
+  $('class').value = className;
   const total = { gold: 0, plain: 0, worst: 0 };
   const materials = {};
   const plan = $('plan').tBodies[0];
   plan.replaceChildren();
   gear.forEach(({ tier, level, target }, i) => {
     const row = rows[i];
+    row.querySelector('.icon').replaceWith(gearIcon(i));
     row.querySelector('.tier').value = tier;
     row.querySelector('.level').value = level;
     row.querySelectorAll('.levels input').forEach((box, n) => {
@@ -165,7 +177,7 @@ function update() {
       for (const key in total) total[key] += cost[key];
       for (const key in cost.materials) materials[key] = (materials[key] ?? 0) + cost.materials[key];
       addRow(plan, [
-        [PIECES[i].toLowerCase(), `${PIECES[i]} +${to}`], describe(cost.plan, kind), number(cost.taps, 1), number(cost.gold),
+        [gearIcon(i, 'small'), `${PIECES[i]} +${to}`], describe(cost.plan, kind), number(cost.taps, 1), number(cost.gold),
       ], 2);
     }
     row.querySelector('.goal').textContent = target > level ? `+${target} for ${number(pieceGold)} gold` : '';
@@ -182,10 +194,10 @@ function update() {
 
   const list = $('materials').tBodies[0];
   list.replaceChildren();
-  if (materials.gold) addRow(list, [['gold', 'Honing fee'], number(materials.gold)], 1);
+  if (materials.gold) addRow(list, [[icon('gold', 'small'), 'Honing fee'], number(materials.gold)], 1);
   Object.keys(PRICES).filter((key) => materials[key]).forEach((key) => {
     const [name, , , image] = PRICES[key];
-    addRow(list, [[image, name, number(materials[key], 1)], number(materials[key] * unitPrice(key))], 1);
+    addRow(list, [[icon(image, 'small'), name, number(materials[key], 1)], number(materials[key] * unitPrice(key))], 1);
   });
   $('materials').hidden = !list.rows.length;
 }
@@ -231,6 +243,8 @@ async function attempt(task) {
 }
 async function loadGear() {
   const character = characters[$('character').value];
+  className = findClass(character.class);
+  update();
   const levels = await readGear(character);
   levels.forEach((level, i) => {
     if (level === null) return;
@@ -241,6 +255,7 @@ async function loadGear() {
   const missing = PIECES.filter((_, i) => levels[i] === null);
   if (missing.length === PIECES.length) return "Couldn't read this character's honing levels. Set them below.";
   if (missing.length) return `Loaded ${character.name}. Set these by hand: ${missing.join(', ')}.`;
+  if (!className) return `Loaded ${character.name}. Pick its class to see the right gear.`;
   return `Loaded ${character.name}. Check that each gear type is right.`;
 }
 $('load').addEventListener('click', () => attempt(async () => {
@@ -252,6 +267,10 @@ $('load').addEventListener('click', () => attempt(async () => {
   return loadGear();
 }));
 $('character').addEventListener('change', () => attempt(loadGear));
+
+$('class').add(new Option('Class', ''));
+Object.entries(CLASSES).forEach(([key, name]) => $('class').add(new Option(name, key)));
+$('class').addEventListener('change', () => { className = $('class').value; update(); });
 
 showPrices();
 update();
