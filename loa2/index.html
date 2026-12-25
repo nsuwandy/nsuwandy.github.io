@@ -11,17 +11,19 @@
 <link rel="stylesheet" href="../loa/calc.css">
 <link rel="stylesheet" href="loa2.css">
 <script src="loa2.js" type="module"></script>
+<script src="astrogem-page.js" type="module"></script>
 </head>
 <body class="calc wide">
 <nav><a href="../loa/">Back to loa</a></nav>
 <main>
   <h1>Lost Ark Part 2</h1>
-  <p class="hint">Uses the odds published for Korea on December 23, 2026. The Western version may differ. Names are unofficial translations.</p>
+  <p class="hint">Uses the odds published for Korea on December 23, 2026, unless noted. The Western version may differ. Names are unofficial translations.</p>
   <nav class="jump">
     <a href="#infusion">Magick Infusion effects</a>
     <a href="#phases">Infusion phases</a>
     <a href="#refine">Refinement effects</a>
     <a href="#honing">Slot honing</a>
+    <a href="#astrogem">Astrogem cutting</a>
   </nav>
 
   <section id="infusion">
@@ -94,6 +96,70 @@
       <div><dt>Unluckiest possible cost</dt><dd id="hon-worst"></dd></div>
     </dl>
     <p class="advice" id="hon-plan"></p>
+  </section>
+
+  <section id="astrogem">
+    <h2>Astrogem cutting</h2>
+    <p class="hint">See whether to cut, reroll or stop. Uses the official Korean odds from August 20, 2025.</p>
+    <div class="fields">
+      <label>Gem type <select id="gem-type">
+        <option value="8">Costs 8 willpower</option>
+        <option value="9">Costs 9 willpower</option>
+        <option value="10">Costs 10 willpower</option>
+      </select></label>
+      <label>Rarity <select id="gem-rarity">
+        <option value="epic">Epic</option><option value="rare">Rare</option><option value="uncommon">Uncommon</option>
+      </select></label>
+      <label>Gold per uncut gem <input id="gem-price" type="number" min="0" value="0"></label>
+    </div>
+
+    <h3>Your goal</h3>
+    <div class="fields">
+      <label>Willpower efficiency, at least <select id="goal-willpower"></select></label>
+      <label>Order/Chaos points, at least <select id="goal-points"></select></label>
+      <label>Total of all four <select id="goal-total">
+        <option value="4">Any</option><option value="16">16 or more (relic)</option><option value="19">19 or more (ancient)</option>
+      </select></label>
+      <label>Levels in effects you want, at least <select id="goal-effects"></select></label>
+    </div>
+    <fieldset><legend>Effects you want</legend><div class="checks" id="goal-types"></div></fieldset>
+    <dl class="odds">
+      <div><dt>Chance with a new gem</dt><dd id="gem-chance">–</dd></div>
+      <div><dt>Average gold per success</dt><dd id="gem-gold">–</dd></div>
+    </dl>
+
+    <h3>Your gem now</h3>
+    <div class="fields">
+      <label>Willpower efficiency <select id="gem-willpower"></select></label>
+      <label>Order/Chaos points <select id="gem-points"></select></label>
+    </div>
+    <div class="fields">
+      <label>Effect 1 <select id="gem-effect1"></select></label>
+      <label>Level <select id="gem-level1" aria-label="Effect 1 level"></select></label>
+    </div>
+    <div class="fields">
+      <label>Effect 2 <select id="gem-effect2"></select></label>
+      <label>Level <select id="gem-level2" aria-label="Effect 2 level"></select></label>
+    </div>
+    <div class="fields">
+      <label>Cuts left <select id="gem-cuts"></select></label>
+      <label>Rerolls left <select id="gem-rerolls"></select></label>
+      <label>Cutting cost <select id="gem-cost">
+        <option value="0">Normal</option><option value="1">+100%</option><option value="-1">Free</option>
+      </select></label>
+    </div>
+
+    <h3>The four options</h3>
+    <p class="hint">Upload or paste a screenshot to fill these in, or choose them by hand. The game must be in English. The image stays on your device.</p>
+    <label class="shot">Screenshot <input id="gem-shot" type="file" accept="image/*"></label>
+    <p class="hint" id="gem-note" role="status"></p>
+    <div id="gem-offers"></div>
+    <p class="advice" id="gem-advice" role="status"></p>
+    <p class="hint" id="gem-detail"></p>
+    <div class="actions">
+      <button id="gem-rerolled" type="button">I rerolled</button>
+      <button id="gem-new" type="button">New gem</button>
+    </div>
   </section>
 
   <p class="hint sources">
