@@ -77,9 +77,10 @@ select:focus-visible, input:focus-visible, a:focus-visible {
 .malice .nodes .hit { background: var(--malice); border-color: var(--malice); }
 .nodes .miss { background: #394356; border-color: #394356; }
 
-.taps, .actions { display: flex; gap: 0.5rem; }
-.taps .miss, .actions button { background: transparent; color: var(--gold-light); }
-.taps .miss:hover, .actions button:hover { background: rgb(200 164 93 / 0.15); }
+.presets { flex-basis: 100%; }
+.presets, .taps, .actions { display: flex; gap: 0.5rem; }
+.presets [aria-pressed="false"], .taps .miss, .actions button { background: transparent; color: var(--gold-light); }
+.presets [aria-pressed="false"]:hover, .taps .miss:hover, .actions button:hover { background: rgb(200 164 93 / 0.15); }
 .calc button:disabled { opacity: 0.4; }
 
 @media (max-width: 36rem) {

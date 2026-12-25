@@ -2,6 +2,7 @@ import { solve, nextChance, NODES, CHANCES, START } from './solver.js';
 
 const NAMES = ['Engraving 1', 'Engraving 2', 'Malice'];
 const $ = (id) => document.getElementById(id);
+const presets = document.querySelectorAll('.presets button');
 
 // Every tap so far, in order: { line: 0-2, success: boolean }
 let taps = [];
@@ -83,9 +84,18 @@ function changeGoal() {
     maxMalice: +$('malice').value,
     eitherWay: $('either').checked,
   });
+  presets.forEach((button) => {
+    const active = button.dataset.first === $('first').value && button.dataset.second === $('second').value;
+    button.setAttribute('aria-pressed', active);
+  });
   render();
 }
 
+presets.forEach((button) => button.addEventListener('click', () => {
+  $('first').value = button.dataset.first;
+  $('second').value = button.dataset.second;
+  changeGoal();
+}));
 $('goal').addEventListener('change', changeGoal);
 $('undo').addEventListener('click', () => { taps.pop(); render(); });
 $('reset').addEventListener('click', () => { taps = []; render(); });
