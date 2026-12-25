@@ -120,3 +120,8 @@ main p {
   font: 400 1.25rem Cinzel, Georgia, serif;
   color: var(--text);
 }
+
+a { color: var(--gold-light); text-underline-offset: 0.25em; }
+a:hover { color: var(--gold); }
+.tools { margin-top: 2.5rem; font-size: 1.125rem; }
+.tools a { display: inline-block; padding: 0.6rem; }

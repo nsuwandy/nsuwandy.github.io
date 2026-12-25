@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e15">
+<title>Stone calculator – loa</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="stone-calc.css">
+<script src="stone-calc.js" type="module"></script>
+</head>
+<body class="calc">
+<nav><a href="../">Back to loa</a></nav>
+<main>
+  <h1>Stone calculator</h1>
+
+  <fieldset id="goal">
+    <legend>Your goal</legend>
+    <label>Engraving 1, at least <select id="first"></select></label>
+    <label>Engraving 2, at least <select id="second"></select></label>
+    <label>Malice, at most <select id="malice"></select></label>
+    <label class="check"><input id="either" type="checkbox" checked> Either engraving can be the higher one</label>
+  </fieldset>
+
+  <dl class="odds">
+    <div><dt>Next tap succeeds</dt><dd id="next"></dd></div>
+    <div><dt>Chance of reaching goal</dt><dd id="total"></dd></div>
+  </dl>
+  <p id="advice" role="status"></p>
+
+  <div id="lines"></div>
+
+  <div class="actions">
+    <button id="undo" type="button">Undo</button>
+    <button id="reset" type="button">New stone</button>
+  </div>
+</main>
+<noscript>This calculator needs JavaScript.</noscript>
+</body>
+</html>

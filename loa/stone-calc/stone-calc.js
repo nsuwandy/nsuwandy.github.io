@@ -1,0 +1,92 @@
+import { solve, nextChance, NODES, CHANCES, START } from './solver.js';
+
+const NAMES = ['Engraving 1', 'Engraving 2', 'Malice'];
+const $ = (id) => document.getElementById(id);
+
+// Every tap so far, in order: { line: 0-2, success: boolean }
+let taps = [];
+let options;
+
+for (const [id, value] of [['first', 9], ['second', 7], ['malice', 4]]) {
+  for (let n = 0; n <= NODES; n++) $(id).add(new Option(n, n, n === value, n === value));
+}
+
+const rows = NAMES.map((name, line) => {
+  const row = document.createElement('section');
+  row.className = line === 2 ? 'line malice' : 'line';
+  row.innerHTML = `
+    <h2>${name} <span class="count"></span></h2>
+    <p class="odd"></p>
+    <div class="nodes" role="img">${'<i></i>'.repeat(NODES)}</div>
+    <div class="taps">
+      <button type="button" class="hit" aria-label="${name}: success">Success</button>
+      <button type="button" class="miss" aria-label="${name}: fail">Fail</button>
+    </div>`;
+  row.querySelector('.hit').addEventListener('click', () => tap(line, true));
+  row.querySelector('.miss').addEventListener('click', () => tap(line, false));
+  $('lines').append(row);
+  return row;
+});
+
+function tap(line, success) {
+  taps.push({ line, success });
+  render();
+}
+
+function percent(p) {
+  if (p === 0) return '0%';
+  if (p < 0.0001) return '<0.01%';
+  if (p > 0.9999 && p < 1 - 1e-9) return '>99.99%';
+  return `${+(p * 100).toFixed(2)}%`;
+}
+
+function render() {
+  const results = NAMES.map((_, line) => taps.filter((t) => t.line === line).map((t) => t.success));
+  const lines = results.map((r) => ({ left: NODES - r.length, hits: r.filter(Boolean).length }));
+  const chance = taps.reduce((c, t) => nextChance(c, t.success), START);
+  const odds = options(lines, chance);
+  const finished = odds.every((o) => o === null);
+  const total = Math.max(...odds.map((o) => o ?? 0));
+  const isBest = odds.map((o) => o !== null && total > 0 && total - o < 1e-12);
+
+  const [a, b, m] = lines.map((l) => l.hits);
+  $('next').textContent = finished ? '–' : percent(CHANCES[chance]);
+  $('total').textContent = finished ? '–' : percent(total);
+  if (finished) {
+    $('advice').textContent = `Finished: ${a}/${b} with ${m} malice.`;
+  } else if (total === 0) {
+    $('advice').textContent = 'This goal is out of reach. Lower it or start a new stone.';
+  } else {
+    $('advice').textContent = `Tap ${NAMES.filter((_, i) => isBest[i]).join(' or ')}.`;
+  }
+
+  rows.forEach((row, line) => {
+    row.classList.toggle('best', isBest[line]);
+    row.querySelector('.count').textContent = lines[line].hits;
+    row.querySelector('.odd').textContent =
+      odds[line] === null ? 'Full' : `${percent(odds[line])} to reach goal`;
+    row.querySelectorAll('i').forEach((node, n) => {
+      const result = results[line][n];
+      node.className = result === undefined ? '' : result ? 'hit' : 'miss';
+    });
+    row.querySelector('.nodes').setAttribute('aria-label',
+      `${lines[line].hits} successes, ${results[line].length - lines[line].hits} fails, ${lines[line].left} left`);
+    row.querySelectorAll('button').forEach((button) => { button.disabled = odds[line] === null; });
+  });
+  $('undo').disabled = $('reset').disabled = taps.length === 0;
+}
+
+function changeGoal() {
+  options = solve({
+    first: +$('first').value,
+    second: +$('second').value,
+    maxMalice: +$('malice').value,
+    eitherWay: $('either').checked,
+  });
+  render();
+}
+
+$('goal').addEventListener('change', changeGoal);
+$('undo').addEventListener('click', () => { taps.pop(); render(); });
+$('reset').addEventListener('click', () => { taps = []; render(); });
+changeGoal();
