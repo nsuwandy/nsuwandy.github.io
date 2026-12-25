@@ -4,43 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a0e15">
-<title>Stone calculator – loa</title>
+<meta name="theme-color" content="#0b0e13">
+<title>Ability stone – LOA</title>
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../calc.css">
+<link rel="stylesheet" href="stone-calc.css">
+<script src="../auth.js" type="module"></script>
 <script src="stone-calc.js" type="module"></script>
 </head>
-<body class="calc">
-<nav><a href="../">Back to loa</a></nav>
+<body>
+<header class="bar">
+  <a class="brand" href="../">LOA</a>
+  <nav aria-label="Tools">
+    <a href="../honing/">Honing</a>
+    <a href="../stone-calc/" aria-current="page">Ability stone</a>
+    <a href="../../loa2/">Part 2</a>
+  </nav>
+  <div class="account">
+    <span id="user" hidden></span>
+    <button id="login" type="button">Log in with lostark.bible</button>
+    <button id="logout" type="button" hidden>Log out</button>
+  </div>
+</header>
 <main>
-  <h1>Stone calculator</h1>
+  <h1>Ability stone</h1>
+  <p class="lead">Mark each tap as you go. The best line to tap next is highlighted.</p>
+  <p id="status" role="status"></p>
 
-  <fieldset id="goal">
-    <legend>Your goal</legend>
-    <div class="presets">
-      <button type="button" data-first="9" data-second="7">9/7</button>
-      <button type="button" data-first="7" data-second="7">7/7</button>
-    </div>
-    <label>Engraving 1, at least <select id="first"></select></label>
-    <label>Engraving 2, at least <select id="second"></select></label>
-    <label>Malice, at most <select id="malice"></select></label>
-    <label class="check"><input id="either" type="checkbox" checked> Either engraving can be the higher one</label>
-  </fieldset>
+  <div class="layout">
+    <section class="panel">
+      <div class="head">
+        <img class="icon" src="../icons/ability-stone.png" alt="" width="64" height="64">
+        <div><h2>Your stone</h2><p id="advice" role="status"></p></div>
+        <div class="actions end">
+          <button id="undo" type="button">Undo</button>
+          <button id="reset" type="button">New stone</button>
+        </div>
+      </div>
+      <div id="lines"></div>
+    </section>
 
-  <dl class="odds">
-    <div><dt>Next tap succeeds</dt><dd id="next"></dd></div>
-    <div><dt>Chance of reaching goal</dt><dd id="total"></dd></div>
-  </dl>
-  <p id="advice" role="status"></p>
-
-  <div id="lines"></div>
-
-  <div class="actions">
-    <button id="undo" type="button">Undo</button>
-    <button id="reset" type="button">New stone</button>
+    <aside class="stack sticky">
+      <section class="panel">
+        <dl class="odds">
+          <div class="main"><dt>Chance of reaching goal</dt><dd id="total"></dd></div>
+          <div><dt>Next tap succeeds</dt><dd id="next"></dd></div>
+        </dl>
+      </section>
+      <section class="panel" id="goal">
+        <h2>Your goal</h2>
+        <div class="presets">
+          <button type="button" data-first="9" data-second="7">9/7</button>
+          <button type="button" data-first="7" data-second="7">7/7</button>
+        </div>
+        <div class="goal">
+          <label>Engraving 1, min <select id="first"></select></label>
+          <label>Engraving 2, min <select id="second"></select></label>
+          <label>Malice, max <select id="malice"></select></label>
+        </div>
+        <label class="check"><input id="either" type="checkbox" checked> Either engraving can be higher</label>
+      </section>
+    </aside>
   </div>
 </main>
-<noscript>This calculator needs JavaScript.</noscript>
+<noscript>This page needs JavaScript.</noscript>
 </body>
 </html>

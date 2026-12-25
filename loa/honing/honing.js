@@ -79,18 +79,27 @@ function describe(plan, kind) {
 }
 
 // --- Gear rows ---
+const icon = (name, size = '') => {
+  const image = new Image(64, 64);
+  image.src = `../icons/${name}.png`;
+  image.alt = '';
+  image.className = `icon ${size}`;
+  return image;
+};
 const rows = gear.map((piece, i) => {
   const row = document.createElement('section');
   row.className = 'piece';
   row.innerHTML = `
-    <h2>${PIECES[i]}</h2>
-    <label>Type <select class="tier"></select></label>
-    <label>Now <select class="level"></select></label>
+    <h3>${PIECES[i]}</h3>
+    <select class="tier" aria-label="${PIECES[i]} type"></select>
+    <select class="level" aria-label="${PIECES[i]} current level"></select>
+    <p class="goal"></p>
     <div class="levels" role="group" aria-label="${PIECES[i]} target level"></div>`;
+  row.prepend(icon(PIECES[i].toLowerCase()));
   const tier = row.querySelector('.tier');
   const level = row.querySelector('.level');
   Object.entries(TIERS).forEach(([value, name]) => tier.add(new Option(name, value)));
-  for (let n = 0; n <= MAX; n++) level.add(new Option(`+${n}`, n));
+  for (let n = 0; n <= MAX; n++) level.add(new Option(`Now +${n}`, n));
   tier.addEventListener('change', () => { piece.tier = tier.value; update(); });
   level.addEventListener('change', () => {
     piece.level = +level.value;
@@ -111,39 +120,60 @@ const rows = gear.map((piece, i) => {
   return row;
 });
 
-function cells(row, values) {
-  values.forEach((value) => { row.insertCell().textContent = value; });
+// Adds a table row. A cell is text, or [icon, name, small text].
+function addRow(table, values, numbersFrom) {
+  const row = table.insertRow();
+  values.forEach((value, i) => {
+    const cell = row.insertCell();
+    if (i >= numbersFrom) cell.className = 'num';
+    if (!Array.isArray(value)) { cell.textContent = value; return; }
+    const [image, name, detail] = value;
+    const box = document.createElement('div');
+    const text = document.createElement('div');
+    box.className = 'named';
+    text.textContent = name;
+    if (detail) {
+      const small = document.createElement('div');
+      small.className = 'hint';
+      small.textContent = detail;
+      text.append(small);
+    }
+    box.append(icon(image, 'small'), text);
+    cell.append(box);
+  });
 }
 
 function update() {
   save();
-  gear.forEach((piece, i) => {
-    rows[i].querySelector('.tier').value = piece.tier;
-    rows[i].querySelector('.level').value = piece.level;
-    rows[i].querySelectorAll('.levels input').forEach((box, n) => {
-      box.checked = n < piece.target;
-      box.disabled = n < piece.level;
-    });
-  });
-
   const total = { gold: 0, plain: 0, worst: 0 };
   const materials = {};
   const plan = $('plan').tBodies[0];
   plan.replaceChildren();
   gear.forEach(({ tier, level, target }, i) => {
+    const row = rows[i];
+    row.querySelector('.tier').value = tier;
+    row.querySelector('.level').value = level;
+    row.querySelectorAll('.levels input').forEach((box, n) => {
+      box.checked = n < target;
+      box.disabled = n < level;
+    });
     const kind = i ? 'armor' : 'weapon';
+    let pieceGold = 0;
     for (let to = level + 1; to <= target; to++) {
       const cost = levelCost(tier, kind, to);
+      pieceGold += cost.gold;
       for (const key in total) total[key] += cost[key];
       for (const key in cost.materials) materials[key] = (materials[key] ?? 0) + cost.materials[key];
-      cells(plan.insertRow(), [
-        `${PIECES[i]} +${to}`, number(cost.gold), number(cost.taps, 1), describe(cost.plan, kind),
-      ]);
+      addRow(plan, [
+        [PIECES[i].toLowerCase(), `${PIECES[i]} +${to}`], describe(cost.plan, kind), number(cost.taps, 1), number(cost.gold),
+      ], 2);
     }
+    row.querySelector('.goal').textContent = target > level ? `+${target} for ${number(pieceGold)} gold` : '';
   });
   if (!plan.rows.length) {
     const cell = plan.insertRow().insertCell();
     cell.colSpan = 4;
+    cell.className = 'hint';
     cell.textContent = 'Tick a level above to see its cost.';
   }
   $('total').textContent = number(total.gold);
@@ -152,20 +182,24 @@ function update() {
 
   const list = $('materials').tBodies[0];
   list.replaceChildren();
-  if (materials.gold) cells(list.insertRow(), ['Honing gold', number(materials.gold), number(materials.gold)]);
+  if (materials.gold) addRow(list, [['gold', 'Honing fee'], number(materials.gold)], 1);
   Object.keys(PRICES).filter((key) => materials[key]).forEach((key) => {
-    cells(list.insertRow(), [PRICES[key][0], number(materials[key], 1), number(materials[key] * unitPrice(key))]);
+    const [name, , , image] = PRICES[key];
+    addRow(list, [[image, name, number(materials[key], 1)], number(materials[key] * unitPrice(key))], 1);
   });
+  $('materials').hidden = !list.rows.length;
 }
 
 // --- Prices ---
 function showPrices() {
-  $('price-note').textContent = `Prices start from North America East on ${PRICE_DATE} and don't update on their own. `
+  $('price-note').textContent = `North America East on ${PRICE_DATE}. These don't update on their own. `
     + 'Change them to match your market, or enter 0 for materials you already have.';
-  $('prices').replaceChildren(...Object.entries(PRICES).map(([key, [name, size]]) => {
+  $('prices').replaceChildren(...Object.entries(PRICES).map(([key, [name, size, , image]]) => {
     const label = document.createElement('label');
+    const text = document.createElement('span');
     const input = document.createElement('input');
-    label.append(size > 1 ? `${name}, per ${number(size)}` : name, input);
+    text.textContent = size > 1 ? `${name}, per ${number(size)}` : name;
+    label.append(icon(image, 'small'), text, input);
     Object.assign(input, { type: 'number', min: 0, step: 'any', value: priceOf(key) });
     input.addEventListener('change', () => {
       if (input.value === '' || !(input.valueAsNumber >= 0)) input.value = PRICES[key][2];
@@ -210,11 +244,11 @@ async function loadGear() {
   return `Loaded ${character.name}. Check that each gear type is right.`;
 }
 $('load').addEventListener('click', () => attempt(async () => {
-  if (!readToken()) return 'Log in on the loa page first, or set your gear below.';
+  if (!readToken()) return 'Log in first, or set your gear below.';
   characters = await listCharacters();
   if (!characters.length) return "Couldn't find any characters on your roster. Set your gear below.";
   $('character').replaceChildren(...characters.map((c, i) => new Option(`${c.name} (${c.region})`, i)));
-  $('character-field').hidden = false;
+  $('character').hidden = false;
   return loadGear();
 }));
 $('character').addEventListener('change', () => attempt(loadGear));

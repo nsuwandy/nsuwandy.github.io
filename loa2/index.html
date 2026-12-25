@@ -4,169 +4,217 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a0e15">
-<title>Lost Ark Part 2 – loa</title>
+<meta name="theme-color" content="#0b0e13">
+<title>Part 2 – LOA</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../loa/style.css">
-<link rel="stylesheet" href="../loa/calc.css">
 <link rel="stylesheet" href="loa2.css">
+<script src="../loa/auth.js" type="module"></script>
 <script src="loa2.js" type="module"></script>
 <script src="astrogem-page.js" type="module"></script>
 </head>
-<body class="calc wide">
-<nav><a href="../loa/">Back to loa</a></nav>
+<body>
+<header class="bar">
+  <a class="brand" href="../loa/">LOA</a>
+  <nav aria-label="Tools">
+    <a href="../loa/honing/">Honing</a>
+    <a href="../loa/stone-calc/">Ability stone</a>
+    <a href="./" aria-current="page">Part 2</a>
+  </nav>
+  <div class="account">
+    <span id="user" hidden></span>
+    <button id="login" type="button">Log in with lostark.bible</button>
+    <button id="logout" type="button" hidden>Log out</button>
+  </div>
+</header>
 <main>
-  <h1>Lost Ark Part 2</h1>
-  <p class="hint">Uses the odds published for Korea on December 23, 2026, unless noted. The Western version may differ. Names are unofficial translations.</p>
-  <nav class="jump">
-    <a href="#infusion">Magick Infusion effects</a>
-    <a href="#phases">Infusion phases</a>
-    <a href="#refine">Refinement effects</a>
-    <a href="#honing">Slot honing</a>
-    <a href="#astrogem">Astrogem cutting</a>
+  <h1>Part 2</h1>
+  <p class="lead">Based on the odds published for Korea on December 23, 2026, unless noted. The Western version may differ, and names are unofficial translations.</p>
+  <p id="status" role="status"></p>
+
+  <nav class="tabs" aria-label="Calculators">
+    <a href="#astrogem"><img class="icon small" src="../loa/icons/astrogem-8-epic.png" alt="" width="64" height="64">Astrogem</a>
+    <a href="#infusion"><img class="icon small" src="../loa/icons/ring.png" alt="" width="64" height="64">Infusion effects</a>
+    <a href="#phases"><img class="icon small" src="../loa/icons/necklace.png" alt="" width="64" height="64">Infusion phases</a>
+    <a href="#refine"><img class="icon small" src="../loa/icons/belt.png" alt="" width="64" height="64">Refinement</a>
+    <a href="#honing"><img class="icon small" src="../loa/icons/vambrace.png" alt="" width="64" height="64">Slot honing</a>
   </nav>
 
-  <section id="infusion">
-    <h2>Magick Infusion effects</h2>
-    <p class="hint">Find the cheapest way to roll the lines you want on a treasure or accessory slot.</p>
-    <fieldset><legend>Effects you want</legend><div class="checks" id="inf-types"></div></fieldset>
-    <div class="fields">
-      <label>Lowest grade you'd accept <select id="inf-grade"></select></label>
-      <label>Lines needed <select id="inf-need"><option>1</option><option>2</option><option>3</option></select></label>
-      <label>Gold per infusion <input id="inf-cost" type="number" min="0" value="1000"></label>
-      <label>Gold per transmute <input id="inf-tcost" type="number" min="0" value="300"></label>
+  <section class="calc" id="tab-astrogem">
+    <div class="layout even">
+      <div class="stack">
+        <section class="panel">
+          <h2>Your goal</h2>
+          <p class="hint">Uses the official Korean odds from August 20, 2025.</p>
+          <div class="fields">
+            <label>Willpower efficiency, min <select id="goal-willpower"></select></label>
+            <label>Order/Chaos points, min <select id="goal-points"></select></label>
+            <label>Total of all four <select id="goal-total"><option value="4">Any</option><option value="16">16+ (relic)</option><option value="19">19+ (ancient)</option></select></label>
+            <label>Wanted effect levels, min <select id="goal-effects"></select></label>
+          </div>
+          <fieldset><legend>Effects you want</legend><div class="checks" id="goal-types"></div></fieldset>
+          <dl class="odds row">
+            <div><dt>Chance with a new gem</dt><dd id="gem-chance">–</dd></div>
+            <div><dt>Average gold per success</dt><dd id="gem-gold">–</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel">
+          <div class="head">
+            <img class="icon" src="../loa/icons/astrogem-8-epic.png" alt="" width="64" height="64" id="gem-icon">
+            <h2>Your gem</h2>
+            <button class="end" id="gem-new" type="button">New gem</button>
+          </div>
+          <div class="fields">
+            <label>Gem type <select id="gem-type"><option value="8">Costs 8 willpower</option><option value="9">Costs 9 willpower</option><option value="10">Costs 10 willpower</option></select></label>
+            <label>Rarity <select id="gem-rarity"><option value="epic">Epic</option><option value="rare">Rare</option><option value="uncommon">Uncommon</option></select></label>
+            <label>Gold per uncut gem <input id="gem-price" type="number" min="0" value="0"></label>
+          </div>
+          <hr>
+          <div class="fields two">
+            <label>Willpower efficiency <select id="gem-willpower"></select></label>
+            <label>Order/Chaos points <select id="gem-points"></select></label>
+          </div>
+          <div class="fields effect">
+            <label>Effect 1 <select id="gem-effect1"></select></label>
+            <label>Level <select id="gem-level1" aria-label="Effect 1 level"></select></label>
+          </div>
+          <div class="fields effect">
+            <label>Effect 2 <select id="gem-effect2"></select></label>
+            <label>Level <select id="gem-level2" aria-label="Effect 2 level"></select></label>
+          </div>
+          <div class="fields three">
+            <label>Cuts left <select id="gem-cuts"></select></label>
+            <label>Rerolls left <select id="gem-rerolls"></select></label>
+            <label>Cutting cost <select id="gem-cost"><option value="0">Normal</option><option value="1">+100%</option><option value="-1">Free</option></select></label>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel sticky">
+        <h2>The four options</h2>
+        <p class="hint">Upload or paste a screenshot, or choose them by hand. The game must be in English. The image stays on your device.</p>
+        <label class="drop">
+          <input id="gem-shot" type="file" accept="image/*">
+          <strong>Upload a screenshot</strong>
+          <span>or drop it here, or paste it with Ctrl+V</span>
+        </label>
+        <p class="hint" id="gem-note" role="status"></p>
+        <div id="gem-offers"></div>
+        <div class="verdict">
+          <p class="advice" id="gem-advice" role="status"></p>
+          <p class="hint" id="gem-detail"></p>
+        </div>
+        <div class="actions"><button id="gem-rerolled" type="button">I rerolled</button></div>
+      </section>
     </div>
-    <p class="hint">The gold values are examples. Enter your own, including materials.</p>
-    <dl class="odds">
-      <div><dt>Average cost</dt><dd id="inf-total"></dd></div>
-      <div><dt>Average infusions</dt><dd id="inf-count"></dd></div>
-      <div><dt>Average transmutes</dt><dd id="inf-tcount"></dd></div>
-    </dl>
-    <fieldset><legend>What should I do now?</legend>
-      <p class="hint">Tick what each line has after your infusion.</p>
-      <div id="inf-lines"></div>
-      <label>Transmutes left <select id="inf-left"><option>3</option><option>2</option><option>1</option><option>0</option></select></label>
-    </fieldset>
-    <p class="advice" id="inf-advice" role="status"></p>
   </section>
 
-  <section id="phases">
-    <h2>Infusion phases</h2>
-    <p class="hint">See how many infusions it takes to raise a slot's phase. Uses the gold values above.</p>
-    <div class="fields">
-      <label>Phase now <select id="ph-from"></select></label>
-      <label>Phase XP now <input id="ph-xp" type="number" min="0" value="0"></label>
-      <label>Goal <select id="ph-to"></select></label>
+  <section class="calc" id="tab-infusion">
+    <div class="layout even">
+      <section class="panel">
+        <div class="head"><img class="icon" src="../loa/icons/ring.png" alt="" width="64" height="64"><div><h2>Magick Infusion effects</h2><p class="hint">The cheapest way to roll the lines you want on a treasure or accessory slot.</p></div></div>
+        <fieldset><legend>Effects you want</legend><div class="checks" id="inf-types"></div></fieldset>
+        <div class="fields">
+          <label>Lowest grade you'd accept <select id="inf-grade"></select></label>
+          <label>Lines needed <select id="inf-need"><option>1</option><option>2</option><option>3</option></select></label>
+          <label>Gold per infusion <input id="inf-cost" type="number" min="0" value="1000"></label>
+          <label>Gold per transmute <input id="inf-tcost" type="number" min="0" value="300"></label>
+        </div>
+        <p class="hint">The gold values are examples. Enter your own, including materials.</p>
+      </section>
+      <div class="stack sticky">
+        <section class="panel">
+          <dl class="odds">
+            <div class="main"><dt>Average cost</dt><dd class="named"><img class="icon small" src="../loa/icons/gold.png" alt="" width="64" height="64"><span id="inf-total"></span></dd></div>
+            <div class="pair">
+              <div><dt>Average infusions</dt><dd id="inf-count"></dd></div>
+              <div><dt>Average transmutes</dt><dd id="inf-tcount"></dd></div>
+            </div>
+          </dl>
+        </section>
+        <section class="panel">
+          <h2>What should I do now?</h2>
+          <p class="hint">Tick what each line has after your infusion.</p>
+          <div id="inf-lines"></div>
+          <label>Transmutes left <select id="inf-left"><option>3</option><option>2</option><option>1</option><option>0</option></select></label>
+          <p class="advice" id="inf-advice" role="status"></p>
+        </section>
+      </div>
     </div>
-    <div class="scroll"><table>
-      <thead><tr><th>Transmutes per infusion</th><th>Average infusions</th><th>Most infusions</th><th>Average gold</th></tr></thead>
-      <tbody id="ph-rows"></tbody>
-    </table></div>
   </section>
 
-  <section id="refine">
-    <h2>Refinement effects</h2>
-    <p class="hint">See how many rerolls one line of ancient gear needs. A flash gives the highest value and stays on the line.</p>
-    <div class="fields">
-      <label>Line <select id="ref-line"><option value="124">1, 2 or 4</option><option value="35">3 or 5</option></select></label>
-      <label>Rerolls you can afford <input id="ref-rolls" type="number" min="0" max="10000" value="20"></label>
-      <label class="check"><input id="ref-need" type="checkbox" checked> I want a flash</label>
-      <label class="check"><input id="ref-has" type="checkbox"> The line already flashed</label>
-    </div>
-    <fieldset><legend>Effects you want</legend><div class="checks" id="ref-types"></div></fieldset>
-    <dl class="odds">
-      <div><dt>Average rerolls</dt><dd id="ref-average"></dd></div>
-      <div><dt>Chance within your rerolls</dt><dd id="ref-chance"></dd></div>
-    </dl>
+  <section class="calc" id="tab-phases">
+    <section class="panel single">
+      <div class="head"><img class="icon" src="../loa/icons/necklace.png" alt="" width="64" height="64"><div><h2>Infusion phases</h2><p class="hint">How many infusions it takes to raise a slot's phase. Gold per infusion and transmute come from the Infusion effects tab.</p></div></div>
+      <div class="fields">
+        <label>Phase now <select id="ph-from"></select></label>
+        <label>Phase XP now <input id="ph-xp" type="number" min="0" value="0"></label>
+        <label>Goal <select id="ph-to"></select></label>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Transmutes each</th><th class="num">Avg. infusions</th><th class="num">Most infusions</th><th class="num">Avg. gold</th></tr></thead>
+        <tbody id="ph-rows"></tbody>
+      </table></div>
+    </section>
   </section>
 
-  <section id="honing">
-    <h2>Slot honing</h2>
-    <p class="hint">Korea hasn't published the new rates or costs outside the game, so copy them from the honing window. Rates no longer rise after a fail. Artisan's Energy is assumed to build at the same speed as before.</p>
-    <div class="fields">
-      <label>Success rate, % <input id="hon-rate" type="number" min="0.1" max="100" step="any" value="1"></label>
-      <label>Gold per tap, with materials <input id="hon-cost" type="number" min="0" value="10000"></label>
-      <label>Rate added per support item, % <input id="hon-bonus" type="number" min="0" step="any" value="0"></label>
-      <label>Most support items per tap <input id="hon-max" type="number" min="0" max="200" value="0"></label>
-      <label>Gold per support item <input id="hon-item" type="number" min="0" value="0"></label>
+  <section class="calc" id="tab-refine">
+    <div class="layout even">
+      <section class="panel">
+        <div class="head"><img class="icon" src="../loa/icons/belt.png" alt="" width="64" height="64"><div><h2>Refinement effects</h2><p class="hint">How many rerolls one line of ancient gear needs. A flash gives the highest value and stays on the line.</p></div></div>
+        <div class="fields">
+          <label>Line <select id="ref-line"><option value="124">1, 2 or 4</option><option value="35">3 or 5</option></select></label>
+          <label>Rerolls you can afford <input id="ref-rolls" type="number" min="0" max="10000" value="20"></label>
+        </div>
+        <div class="checks">
+          <label class="check"><input id="ref-need" type="checkbox" checked> I want a flash</label>
+          <label class="check"><input id="ref-has" type="checkbox"> The line already flashed</label>
+        </div>
+        <fieldset><legend>Effects you want</legend><div class="checks" id="ref-types"></div></fieldset>
+      </section>
+      <section class="panel sticky">
+        <dl class="odds">
+          <div class="main"><dt>Average rerolls</dt><dd id="ref-average"></dd></div>
+          <div><dt>Chance within your rerolls</dt><dd id="ref-chance"></dd></div>
+        </dl>
+      </section>
     </div>
-    <dl class="odds">
-      <div><dt>Average cost</dt><dd id="hon-total"></dd></div>
-      <div><dt>Average taps</dt><dd id="hon-taps"></dd></div>
-      <div><dt>Unluckiest possible cost</dt><dd id="hon-worst"></dd></div>
-    </dl>
-    <p class="advice" id="hon-plan"></p>
   </section>
 
-  <section id="astrogem">
-    <h2>Astrogem cutting</h2>
-    <p class="hint">See whether to cut, reroll or stop. Uses the official Korean odds from August 20, 2025.</p>
-    <div class="fields">
-      <label>Gem type <select id="gem-type">
-        <option value="8">Costs 8 willpower</option>
-        <option value="9">Costs 9 willpower</option>
-        <option value="10">Costs 10 willpower</option>
-      </select></label>
-      <label>Rarity <select id="gem-rarity">
-        <option value="epic">Epic</option><option value="rare">Rare</option><option value="uncommon">Uncommon</option>
-      </select></label>
-      <label>Gold per uncut gem <input id="gem-price" type="number" min="0" value="0"></label>
-    </div>
-
-    <h3>Your goal</h3>
-    <div class="fields">
-      <label>Willpower efficiency, at least <select id="goal-willpower"></select></label>
-      <label>Order/Chaos points, at least <select id="goal-points"></select></label>
-      <label>Total of all four <select id="goal-total">
-        <option value="4">Any</option><option value="16">16 or more (relic)</option><option value="19">19 or more (ancient)</option>
-      </select></label>
-      <label>Levels in effects you want, at least <select id="goal-effects"></select></label>
-    </div>
-    <fieldset><legend>Effects you want</legend><div class="checks" id="goal-types"></div></fieldset>
-    <dl class="odds">
-      <div><dt>Chance with a new gem</dt><dd id="gem-chance">–</dd></div>
-      <div><dt>Average gold per success</dt><dd id="gem-gold">–</dd></div>
-    </dl>
-
-    <h3>Your gem now</h3>
-    <div class="fields">
-      <label>Willpower efficiency <select id="gem-willpower"></select></label>
-      <label>Order/Chaos points <select id="gem-points"></select></label>
-    </div>
-    <div class="fields">
-      <label>Effect 1 <select id="gem-effect1"></select></label>
-      <label>Level <select id="gem-level1" aria-label="Effect 1 level"></select></label>
-    </div>
-    <div class="fields">
-      <label>Effect 2 <select id="gem-effect2"></select></label>
-      <label>Level <select id="gem-level2" aria-label="Effect 2 level"></select></label>
-    </div>
-    <div class="fields">
-      <label>Cuts left <select id="gem-cuts"></select></label>
-      <label>Rerolls left <select id="gem-rerolls"></select></label>
-      <label>Cutting cost <select id="gem-cost">
-        <option value="0">Normal</option><option value="1">+100%</option><option value="-1">Free</option>
-      </select></label>
-    </div>
-
-    <h3>The four options</h3>
-    <p class="hint">Upload or paste a screenshot to fill these in, or choose them by hand. The game must be in English. The image stays on your device.</p>
-    <label class="shot">Screenshot <input id="gem-shot" type="file" accept="image/*"></label>
-    <p class="hint" id="gem-note" role="status"></p>
-    <div id="gem-offers"></div>
-    <p class="advice" id="gem-advice" role="status"></p>
-    <p class="hint" id="gem-detail"></p>
-    <div class="actions">
-      <button id="gem-rerolled" type="button">I rerolled</button>
-      <button id="gem-new" type="button">New gem</button>
+  <section class="calc" id="tab-honing">
+    <div class="layout even">
+      <section class="panel">
+        <div class="head"><img class="icon" src="../loa/icons/vambrace.png" alt="" width="64" height="64"><div><h2>Slot honing</h2><p class="hint">No published rates or costs were found, so copy them from the honing window.</p></div></div>
+        <div class="fields">
+          <label>Success rate, % <input id="hon-rate" type="number" min="0.1" max="100" step="any" value="1"></label>
+          <label>Gold per tap, with materials <input id="hon-cost" type="number" min="0" value="10000"></label>
+          <label>Rate added per support item, % <input id="hon-bonus" type="number" min="0" step="any" value="0"></label>
+          <label>Most support items per tap <input id="hon-max" type="number" min="0" max="200" value="0"></label>
+          <label>Gold per support item <input id="hon-item" type="number" min="0" value="0"></label>
+        </div>
+        <p class="hint">Rates no longer rise after a fail. Artisan's Energy is assumed to build at the same speed as before.</p>
+      </section>
+      <section class="panel sticky">
+        <dl class="odds">
+          <div class="main"><dt>Average cost</dt><dd class="named"><img class="icon small" src="../loa/icons/gold.png" alt="" width="64" height="64"><span id="hon-total"></span></dd></div>
+          <div class="pair">
+            <div><dt>Average taps</dt><dd id="hon-taps"></dd></div>
+            <div><dt>Unluckiest cost</dt><dd id="hon-worst"></dd></div>
+          </div>
+        </dl>
+        <hr>
+        <h2>Cheapest way</h2>
+        <p id="hon-plan"></p>
+      </section>
     </div>
   </section>
 
   <p class="hint sources">
     Sources: <a href="https://lostark.game.onstove.com/Probability">official odds</a> and
-    <a href="https://lostark.game.onstove.com/News/Notice/Views/13623">Part 2 update notes</a> (Korean).
+    <a href="https://lostark.game.onstove.com/News/Notice/Views/13623">Part 2 update notes</a> (Korean). Icons: Smilegate RPG.
   </p>
 </main>
-<noscript>These calculators need JavaScript.</noscript>
+<noscript>This page needs JavaScript.</noscript>
 </body>
 </html>

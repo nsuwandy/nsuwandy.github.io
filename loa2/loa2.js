@@ -13,6 +13,7 @@ function read(id) {
 }
 const checks = (options, picked) => options.map(([name, p], i) => {
   const label = document.createElement('label');
+  label.className = 'check';
   label.innerHTML = '<input type="checkbox"> ';
   label.append(`${name} (${percent(p)})`);
   label.firstChild.value = p;
@@ -31,9 +32,9 @@ INFUSION_GRADES.forEach(([name, p]) => {
 $('inf-grade').selectedIndex = 1;
 for (let i = 1; i <= 3; i++) {
   const line = document.createElement('div');
-  line.innerHTML = `Line ${i}
-    <label><input type="checkbox" value="1"> Wanted effect</label>
-    <label><input type="checkbox" value="2"> Good enough grade</label>`;
+  line.innerHTML = `<span>Line ${i}</span>
+    <label class="check"><input type="checkbox" value="1"> Wanted effect</label>
+    <label class="check"><input type="checkbox" value="2"> Good enough grade</label>`;
   $('inf-lines').append(line);
 }
 function infusion() {
@@ -76,7 +77,11 @@ function phases() {
     const gold = r.average * read('inf-cost') + r.averageTransmutes * read('inf-tcost');
     const row = $('ph-rows').insertRow();
     [transmutes, number(r.average, 1), number(r.worst), number(gold)]
-      .forEach((value) => { row.insertCell().textContent = value; });
+      .forEach((value, i) => {
+        const cell = row.insertCell();
+        cell.textContent = value;
+        if (i) cell.className = 'num';
+      });
   }
 }
 
@@ -126,3 +131,26 @@ function update() {
 }
 document.querySelector('main').addEventListener('input', update);
 update();
+
+// --- Tabs ---
+const tabs = [...document.querySelectorAll('.tabs a')];
+const bar = document.querySelector('.tabs');
+function showTab() {
+  const open = tabs.find((tab) => tab.hash === location.hash) ?? tabs[0];
+  tabs.forEach((tab) => {
+    if (tab === open) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+    $(`tab-${tab.hash.slice(1)}`).hidden = tab !== open;
+  });
+  // Keep the open tab in view when the tabs scroll sideways.
+  bar.scrollLeft = open.offsetLeft - bar.offsetLeft - 16;
+}
+tabs.forEach((tab) => tab.addEventListener('click', (event) => {
+  // Change tabs without jumping down the page.
+  event.preventDefault();
+  history.pushState(null, '', tab.hash);
+  showTab();
+}));
+addEventListener('popstate', showTab);
+addEventListener('hashchange', showTab);
+showTab();

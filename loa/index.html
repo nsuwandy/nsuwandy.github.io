@@ -4,26 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a0e15">
-<title>loa</title>
+<meta name="theme-color" content="#0b0e13">
+<title>LOA</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hub.css">
 <script src="auth.js" type="module"></script>
 </head>
 <body>
-<header>
+<header class="bar">
+  <a class="brand" href="./">LOA</a>
+  <nav aria-label="Tools">
+    <a href="honing/">Honing</a>
+    <a href="stone-calc/">Ability stone</a>
+    <a href="../loa2/">Part 2</a>
+  </nav>
   <div class="account">
     <span id="user" hidden></span>
     <button id="login" type="button">Log in with lostark.bible</button>
     <button id="logout" type="button" hidden>Log out</button>
   </div>
-  <p id="status" role="status"></p>
 </header>
 <main>
-  <h1>loa</h1>
-  <div class="rule" aria-hidden="true"></div>
-  <p>Lost Ark</p>
-  <nav class="tools"><a href="honing/">Honing calculator</a> <a href="stone-calc/">Stone calculator</a> <a href="../loa2/">Part 2 calculators</a></nav>
+  <h1>Lost Ark tools</h1>
+  <p id="status" role="status"></p>
+
+  <h2 class="section">Current game</h2>
+  <div class="tools">
+    <a class="tool" href="honing/">
+      <img class="icon" src="icons/weapon.png" alt="" width="64" height="64">
+      <span><strong>Honing</strong>Find the cheapest way to reach your next honing levels.</span>
+    </a>
+    <a class="tool" href="stone-calc/">
+      <img class="icon" src="icons/ability-stone.png" alt="" width="64" height="64">
+      <span><strong>Ability stone</strong>See which line to tap next for 9/7, 7/7 or your own goal.</span>
+    </a>
+    <a class="tool" href="../loa2/#astrogem">
+      <img class="icon" src="icons/astrogem-8-epic.png" alt="" width="64" height="64">
+      <span><strong>Astrogem cutting</strong>Cut, reroll or stop? Fill in your options from a screenshot.</span>
+    </a>
+  </div>
+
+  <h2 class="section">Part 2</h2>
+  <div class="tools four">
+    <a class="tool" href="../loa2/#infusion">
+      <img class="icon" src="icons/ring.png" alt="" width="64" height="64">
+      <span><strong>Magick Infusion effects</strong>Get the lines you want for the least gold.</span>
+    </a>
+    <a class="tool" href="../loa2/#phases">
+      <img class="icon" src="icons/necklace.png" alt="" width="64" height="64">
+      <span><strong>Infusion phases</strong>See how many infusions each phase takes.</span>
+    </a>
+    <a class="tool" href="../loa2/#refine">
+      <img class="icon" src="icons/belt.png" alt="" width="64" height="64">
+      <span><strong>Refinement effects</strong>See how many rerolls a line needs.</span>
+    </a>
+    <a class="tool" href="../loa2/#honing">
+      <img class="icon" src="icons/vambrace.png" alt="" width="64" height="64">
+      <span><strong>Slot honing</strong>Plan honing with the new rates.</span>
+    </a>
+  </div>
+
+  <p class="hint sources">Lost Ark and its icons belong to Smilegate RPG. This site is not affiliated with them.</p>
 </main>
+<noscript>This page needs JavaScript.</noscript>
 </body>
 </html>

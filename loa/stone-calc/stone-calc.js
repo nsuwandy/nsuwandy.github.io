@@ -20,7 +20,7 @@ const rows = NAMES.map((name, line) => {
     <p class="odd"></p>
     <div class="nodes" role="img">${'<i></i>'.repeat(NODES)}</div>
     <div class="taps">
-      <button type="button" class="hit" aria-label="${name}: success">Success</button>
+      <button type="button" class="hit primary" aria-label="${name}: success">Success</button>
       <button type="button" class="miss" aria-label="${name}: fail">Fail</button>
     </div>`;
   row.querySelector('.hit').addEventListener('click', () => tap(line, true));

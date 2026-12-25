@@ -18,8 +18,8 @@ function* objects(value) {
 
 async function read(path) {
   const response = await callApi(path);
-  if (response.status === 401) throw new Error('Your login expired. Log in again on the loa page.');
-  if (response.status === 403) throw new Error('Log out and in again on the loa page to allow gear access.');
+  if (response.status === 401) throw new Error('Your login expired. Log in again.');
+  if (response.status === 403) throw new Error('Log out and in again to allow gear access.');
   if (response.status === 404) throw new Error('lostark.bible has no gear saved for this character.');
   if (!response.ok) throw new Error('lostark.bible did not answer. Try again later.');
   return response.json();

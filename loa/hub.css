@@ -1,0 +1,20 @@
+.section { margin: 2rem 0 0.75rem; }
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1rem; }
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.tool:hover { border-color: var(--gold); background: var(--raised); color: var(--muted); }
+.tool strong { display: block; color: var(--text); font-size: 1rem; font-weight: 600; }
+.tool .icon { width: 3.5rem; height: 3.5rem; }
+.tools.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 72rem) { .tools.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 44rem) { .tools, .tools.four { grid-template-columns: minmax(0, 1fr); } }

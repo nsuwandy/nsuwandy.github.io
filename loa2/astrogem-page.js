@@ -30,13 +30,15 @@ const wanted = () => [...$('goal-types').querySelectorAll('input:checked')].map(
 
 const rows = Array.from({ length: 4 }, (_, i) => {
   const row = document.createElement('div');
-  row.innerHTML = `<label>Option ${i + 1} <select></select></label> <button type="button" disabled>Got this</button>`;
+  row.innerHTML = `<img class="icon" alt="" width="64" height="64">
+    <select aria-label="Option ${i + 1}"></select>
+    <button type="button" disabled>Got this</button>`;
   const select = row.querySelector('select');
   const button = row.querySelector('button');
   select.addEventListener('change', () => { refreshOffers(); update(); });
   button.addEventListener('click', () => apply(OUTCOMES[select.value]));
   $('gem-offers').append(row);
-  return { select, button };
+  return { select, button, image: row.querySelector('img') };
 });
 
 function describe(outcome) {
@@ -53,14 +55,18 @@ function describe(outcome) {
 // Lists only what the game can offer right now, without repeats.
 function refreshOffers() {
   const picked = rows.map(({ select }) => select.value);
-  rows.forEach(({ select, button }, i) => {
+  const gem = `astrogem-${$('gem-type').value}-${$('gem-rarity').value}`;
+  $('gem-icon').src = `../loa/icons/${gem}.png`;
+  rows.forEach(({ select, button, image }, i) => {
     const options = OUTCOMES.map((o, id) => [describe(o), id]).filter(([, id]) =>
       canAppear(OUTCOMES[id], levels(), +$('gem-cuts').value, +$('gem-cost').value)
       && !picked.some((value, j) => j !== i && value !== '' && +value === id));
-    select.replaceChildren(new Option('Choose…', ''), ...options.map(([name, id]) => new Option(name, id)));
+    select.replaceChildren(new Option(`Choose option ${i + 1}`, ''), ...options.map(([name, id]) => new Option(name, id)));
     select.value = picked[i] ?? '';
     if (select.selectedIndex < 0) select.value = '';
     button.disabled = select.value === '';
+    const special = { cost: 'gold', reroll: 'reroll' }[OUTCOMES[select.value]?.kind];
+    image.src = `../loa/icons/${special ?? gem}.png`;
   });
 }
 function clearOffers() {
@@ -83,6 +89,7 @@ function newType() {
   fill('gem-effect2', names, pool()[1]);
   $('goal-types').replaceChildren(...pool().map((name, i) => {
     const label = document.createElement('label');
+    label.className = 'check';
     label.innerHTML = '<input type="checkbox"> ';
     label.append(name);
     label.firstChild.value = name;
@@ -225,6 +232,12 @@ $('gem-shot').addEventListener('change', () => {
   useScreenshot($('gem-shot').files[0]);
   $('gem-shot').value = '';
 });
+const drop = document.querySelector('.drop');
+['dragenter', 'dragover', 'dragleave', 'drop'].forEach((type) => drop.addEventListener(type, (event) => {
+  event.preventDefault();
+  drop.classList.toggle('over', type === 'dragenter' || type === 'dragover');
+  if (type === 'drop') useScreenshot(event.dataTransfer.files[0]);
+}));
 document.addEventListener('paste', (event) => {
   const image = [...event.clipboardData.files].find((file) => file.type.startsWith('image/'));
   if (image) { event.preventDefault(); useScreenshot(image); }
@@ -242,7 +255,7 @@ $('gem-rerolled').addEventListener('click', () => {
 });
 $('gem-effect1').addEventListener('change', () => keepDifferent('gem-effect1', 'gem-effect2'));
 $('gem-effect2').addEventListener('change', () => keepDifferent('gem-effect2', 'gem-effect1'));
-$('astrogem').addEventListener('change', ({ target }) => {
+$('tab-astrogem').addEventListener('change', ({ target }) => {
   if (target.id === 'gem-shot') return;
   refreshOffers();
   update();

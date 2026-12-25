@@ -1,27 +1,59 @@
-.calc h2 { margin: 0 0 0.75rem; font-size: 1.5rem; color: var(--gold-light); }
-.calc .jump { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 0; }
-.jump a { padding: 0.6rem 0; }
-main > section { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #2b374b; }
-.checks, .fields { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 1rem; }
-.checks label { min-height: 2.75rem; }
-.fields .check { flex-basis: auto; }
-.fields input[type="number"] { width: 7rem; }
-fieldset { margin-top: 1rem; }
-#inf-lines { flex-basis: 100%; }
-#inf-lines > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; min-height: 2.75rem; }
-.calc main .advice { min-height: 1.5em; margin: 1rem 0 0; font-size: 1.125rem; color: var(--gold-light); white-space: pre-line; }
-.calc h3 { margin: 1.5rem 0 0.75rem; font-size: 1.125rem; color: var(--gold-light); }
-.shot { flex-wrap: wrap; margin-bottom: 0.75rem; }
-.shot input { max-width: 100%; font: inherit; color: var(--muted); }
-.shot input::file-selector-button {
-  min-height: 2.75rem; margin-right: 0.75rem; padding: 0 1rem; border: 1px solid var(--gold);
-  border-radius: 2px; background: transparent; color: var(--gold-light); font: inherit; cursor: pointer;
+.tabs { display: flex; gap: 0.25rem; margin-top: 1.5rem; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.tabs a {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
 }
-#gem-note { min-height: 1.5em; }
-#gem-offers > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.5rem; }
-#gem-offers select { width: 19rem; max-width: 100%; }
-#gem-detail { margin-top: 0.5rem; white-space: pre-line; }
-#astrogem label { max-width: 100%; }
-#astrogem select { min-width: 0; max-width: 100%; }
-#gem-offers label { flex: 0 1 auto; min-width: 0; white-space: nowrap; }
-.shot input { min-width: 0; }
+.tabs a:hover { color: var(--text); }
+.tabs a:focus-visible { outline-offset: -2px; }
+.tabs a[aria-current] { border-bottom-color: var(--gold); color: var(--text); }
+
+.layout.even { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); }
+.single { margin-top: 1.5rem; }
+.head > div:not(.end) { flex: 1; min-width: 0; }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 1rem; margin-top: 0.25rem; }
+.fields.two { grid-template-columns: 1fr 1fr; }
+.fields.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fields.effect { grid-template-columns: minmax(0, 1fr) 6rem; }
+.panel > fieldset + .odds { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+#inf-lines > div { display: grid; grid-template-columns: 4rem 1fr 1fr; align-items: center; border-top: 1px solid var(--line); }
+#hon-plan { color: var(--text); white-space: pre-line; }
+
+.drop {
+  position: relative;
+  justify-items: center;
+  gap: 0;
+  padding: 1.25rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  text-align: center;
+}
+.drop:hover, .drop.over { border-color: var(--gold); }
+.drop:focus-within { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.drop strong { color: var(--gold-light); font-size: 0.9375rem; font-weight: 600; }
+#gem-note:empty { display: none; }
+#gem-offers { display: grid; gap: 0.5rem; }
+#gem-offers > div { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; }
+#gem-offers .icon { width: 2.5rem; height: 2.5rem; }
+.verdict { padding: 1rem; border-left: 2px solid var(--gold); background: var(--bg); }
+#gem-detail { white-space: pre-line; }
+
+@media (max-width: 60rem) { .layout.even { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 30rem) {
+  .fields.three { grid-template-columns: 1fr 1fr; }
+  #gem-offers > div { grid-template-columns: auto minmax(0, 1fr); }
+  #gem-offers button { grid-column: 2; justify-self: start; }
+  .checks { grid-template-columns: minmax(0, 1fr); }
+  #inf-lines > div { grid-template-columns: 1fr 1fr; padding-top: 0.5rem; }
+  #inf-lines span { grid-column: 1 / -1; }
+}
